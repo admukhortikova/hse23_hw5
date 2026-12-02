@@ -1,3 +1,13 @@
+# Gene expression analysis
+
+*HSE University bioinformatics coursework.*
+
+This assignment explores gene-expression patterns using normalized expression values, a heatmap, principal component analysis (PCA), and UMAP. The original report contains plots for epithelial-cell populations, including mTEC and cTEC groups.
+
+The original analysis is available as a [Google Colab notebook](https://colab.research.google.com/drive/1e8vnfmDZkYGrqzRpCRYXtFg0_co7r_7f). **The notebook itself is not stored in this repository.** The observations below are retained from the coursework report; they have not been independently re-analysed here.
+
+## Original coursework report (Russian)
+
 # hse23_hw5  
 https://colab.research.google.com/drive/1e8vnfmDZkYGrqzRpCRYXtFg0_co7r_7f?hl=ru#scrollTo=6bdORa8Wczhb  
 **Основная часть**  
