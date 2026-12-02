@@ -88,7 +88,15 @@ def load_counts(annotations: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
         raw = gzip.decompress(download(url))
         # GEO files have a header of well IDs; the leading column in data rows
         # contains gene identifiers. pandas correctly infers it as the index.
-        counts = pd.read_csv(io.BytesIO(raw), sep="\t", index_col=0, dtype=np.int32)
+        header = raw.split(b"\n", 1)[0].decode("utf-8-sig").rstrip("\r").split("\t")
+        # GEO well identifiers have no leading gene-name column in the header;
+        # the data rows include it. Supply the missing index header explicitly.
+        names = ["gene"] + header
+        counts = pd.read_csv(
+            io.BytesIO(raw), sep="\t", skiprows=1, header=None,
+            names=names, index_col="gene",
+            dtype={well: np.int32 for well in header},
+        )
         if not counts.index.is_unique or not counts.columns.is_unique:
             raise ValueError(f"Duplicate genes or cell IDs in {accession}")
         keep = sorted(selected.intersection(map(str, counts.columns)))
