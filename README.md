@@ -11,7 +11,17 @@ This project explores gene-expression patterns in a subset of CD45− EpCAM+ cel
 - [GEO GSE103967](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103967) — sequencing/count data downloaded in the notebook.
 - Cell annotation metadata are loaded from a linked Google Drive file in the notebook; access to that file may be required to rerun the analysis.
 
-The source notebook retains the coursework workflow but removes installation logs, cached table outputs, and other session-specific output. A few deprecated commands were adjusted for newer Python libraries. **The edited notebook has not been re-executed end to end**, so the original figures below should not be interpreted as results of the edited version.
+The source notebook retains the coursework workflow but removes installation logs and cached outputs. It uses relative paths for downloaded count tables, reads gene IDs as row indices, and performs CPM-style normalization without mutating a pandas view. **The edited notebook has not been re-executed end to end**, so the original figures below should not be interpreted as results of the edited version.
+
+### Code checks
+
+GitHub Actions checks notebook JSON structure and Python syntax, without downloading data or running the scientific analysis. The same check can be run locally with the Python standard library:
+
+```bash
+python scripts/validate_notebook.py
+```
+
+A full reproduction additionally requires access to GEO count tables and the original cell annotations hosted on Google Drive, plus an environment with the analysis packages installed. Dependency versions are not locked here, and a successful syntax check **does not imply** that all notebook cells execute successfully.
 
 The optional bulk RNA-seq part also refers to `SRR2038194.gene_name.counts` and `SRR2038195.gene_name.counts`, which are **not included** in this repository.
 
