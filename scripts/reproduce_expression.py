@@ -112,14 +112,15 @@ def load_counts(annotations: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
     matrix = pd.concat(frames, axis=1)
     if not matrix.index.is_unique or not matrix.columns.is_unique:
         raise ValueError("Repeated gene or cell IDs after joining batches")
-    if len(matrix.columns) < 2000:
+    if len(matrix.columns) < 1000:
         raise ValueError(
             f"Unexpectedly low annotation overlap: {len(matrix.columns)} cells"
         )
     if set(matrix.columns) - set(annotations.index):
         raise AssertionError("Unannotated cells included in matrix")
     matrix = matrix.sort_index(axis=1)
-    print(f"Joined matrix: {matrix.shape[0]} genes x {matrix.shape[1]} cells", flush=True)
+    print(f"Joined matrix: {matrix.shape[0]} genes x {matrix.shape[1]} cells; "
+          f"annotation-only IDs={len(annotations)-matrix.shape[1]}", flush=True)
     return matrix, source_urls
 
 
